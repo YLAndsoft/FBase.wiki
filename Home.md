@@ -25,7 +25,7 @@
 <h4 id="1.1">Base类相同的几个方法：</h4>
 1.吐司：showToast(String msg)<br>
 2.打印日志：showLog(int level,String msg)<br>
-3.返回：直接在点击需要返回的控件中加：<br>android:onClick="toBack"<br>
+3.返回：直接在点击需要返回的控件中加：<br>android:onClick="toBack"<br>(fragment类里面是没有toBlack方法的)
 
 ``` java
     <TextView
