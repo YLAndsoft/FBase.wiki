@@ -1,4 +1,4 @@
-### DBManageHelper.java:
+### DBManager.java:
 
 * [1.创建数据库](#1)
 * [2.创建表](#2)
@@ -13,6 +13,7 @@
 * 5.数据的修改
     * [5.1.修改单个对象](#5.1)
     * [5.2.修改单个对象的指定列](#5.2)
+    * [5.3.替换单个对象](#5.3)
 * 6.数据的查询
     * [6.1.查询所有数据](#4.1)
     * [6.2.单个查询](#4.2)
@@ -23,8 +24,11 @@
 
 ``` java 
    //建议在程序启动的时候创建(MyAppLication中创建)
-   //参数1：数据库名称   参数2.数据库存储地址  参数3：更新数据库监听，不想监听就传null
-   DBManageHelper.initDB(@NonNull String dbName, @NonNull String dbPath, DbManager.DbUpgradeListener listener);
+   DBManager.initDB();
+   或者
+   //参数1：数据库名称   参数2.数据库存储路径  参数3：更新数据库监听，不想监听就传null
+   DBManager.initDB(@NonNull String dbName, @NonNull String dbPath, DbManager.DbUpgradeListener listener);
+ 
 ```
 <h4 id="2">2.创建表</h4> 
 
@@ -66,11 +70,9 @@ public class DownloadInfo implements Serializable {
      * @param  clazz 增加的类型 User.class/String.class
      * @return 返回所有对象
      */
-   DBManageHelper.insert(@NonNull T data,@NonNull Class<T> clazz) 
-   使用：
-   DownloadInfo info = new DownloadInfo();
-   info.setAppName("111");
-   DBManageHelper.insert(info, DownloadInfo.class);
+   DBManager.insert(@NonNull T data,@NonNull Class<T> clazz)
+   或者
+   DBManager.save(@NonNull T data,@NonNull Class<T> clazz) 
 ``` 
 <h4 id="3.2">3.2.增加集合数据</h4>
 
@@ -81,7 +83,7 @@ public class DownloadInfo implements Serializable {
      * @param  clazz 增加的数据类型 User.class/String.class
      * @return 返回所有对象
      */
-   DBManageHelper.insert(@NonNull List<T> list,@NonNull Class<T> clazz) 
+   DBManager.insert(@NonNull List<T> list,@NonNull Class<T> clazz) 
 ``` 
 <h4 id="4.1">4.1.查询所有数据</h4>
 
@@ -91,7 +93,7 @@ public class DownloadInfo implements Serializable {
      * @param clazz 查询的类型
      * @return 返回所有对象
      */
-    DBManageHelper.queryAll(Class<T> clazz)
+    DBManager.queryAll(Class<T> clazz)
 ```
 <h4 id="4.2">4.2.单个查询</h4>
 
@@ -102,7 +104,7 @@ public class DownloadInfo implements Serializable {
      * @param index 查询第几条数据
      * @return 对象
      */
-    DBManageHelper.queryClazz(Class<T> clazz, int index)
+    DBManager.queryClazz(Class<T> clazz, int index)
 ```
 <h4 id="4.3">4.3.根据key,values查询</h4>
 
@@ -113,7 +115,7 @@ public class DownloadInfo implements Serializable {
      * @param key appUrl
      * @return
      */
-    DBManageHelper.queryClazzKeyValue(Class<T> clazz,String key,String values) 
+    DBManager.queryClazzKeyValue(Class<T> clazz,String key,String values) 
 ```
 
 <h4 id="5.1">5.1.修改单个对象</h4>
@@ -125,7 +127,7 @@ public class DownloadInfo implements Serializable {
      * @param clazz 修改数据的类型
      * @return 返回所有数据column
      */
-    DBManageHelper.update(T data,Class<T> clazz) 
+    DBManager.update(T data,Class<T> clazz) 
 ``` 
 <h4 id="5.2">5.2.修改单个对象的指定列</h4>
 
@@ -137,8 +139,20 @@ public class DownloadInfo implements Serializable {
      * @param clazz
      * @return
      */
-    DBManageHelper.updateColumn(T data,String column,Class<T> clazz)
+    DBManager.updateColumn(T data,String column,Class<T> clazz)
 ``` 
+<h4 id="5.3">5.3.替换单个对象</h4>
+
+``` java 
+    /**
+     * 替换单个对象
+     * @param data 修改的数据
+     * @param clazz 修改数据的类型
+     * @return 返回所有数据column
+     */
+    DBManager.replace(T data,String column,Class<T> clazz)
+``` 
+
 <h4 id="6.1">6.1.删除表中所有的对象</h4>
 
 ``` java 
@@ -148,7 +162,7 @@ public class DownloadInfo implements Serializable {
      * @param clazz 删除的数据类型
      * @return 返回所有对象
      */
-    DBManageHelper.deleteAll(Class<T> clazz)
+    DBManager.deleteAll(Class<T> clazz)
 ``` 
 <h4 id="6.2">6.2.删除第position个对象</h4>
 
@@ -159,7 +173,7 @@ public class DownloadInfo implements Serializable {
      * @param position 第几个对象
      * @return 返回所有对象
      */
-    DBManageHelper.deleteById(Class<T> clazz,int position)
+    DBManager.deleteById(Class<T> clazz,int position)
 ``` 
 
 <h4 id="6.3">6.3.删除指定对象</h4>
@@ -171,7 +185,7 @@ public class DownloadInfo implements Serializable {
      * @param  t 指定的对象
      * @return 返回所有对象
      */
-    DBManageHelper.deleteEntity(Class<T> clazz,T t)
+    DBManager.deleteEntity(Class<T> clazz,T t)
 ``` 
 <h4 id="6.4">6.4.删除对象集合</h4>
 
@@ -182,5 +196,5 @@ public class DownloadInfo implements Serializable {
      * @param list 对象集合
      * @return 返回所有对象
      */
-    DBManageHelper.deleteById(List<T> list,Class<T> clazz)
+    DBManager.deleteById(List<T> list,Class<T> clazz)
 ``` 
