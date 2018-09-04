@@ -1,0 +1,1 @@
+基于AlertView开源封装，只选择了种，有需要使用其他,请自行前往AlertView查看demo
