@@ -45,7 +45,7 @@
     private boolean isSetStatusBar = true;
     // 是否允许全屏,默认true
     private boolean mAllowFullScreen = true;
-    // 是否设置状态栏颜色,默认true
+    // 是否设置状态栏颜色,默认true,默认颜色为：colorPrimary:#3F51B5
     private boolean isSetActionBarColor = true;
     // 是否禁止旋转屏幕 false:禁止，true:不禁止,,默认false
     private boolean isAllowScreenRoate = false;<br>
