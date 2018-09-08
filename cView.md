@@ -1,5 +1,5 @@
 ### CView的使用：
-<h4>ButtonPopupWindow的使用:</h4>
+<h4>ButtonPopupWindow底部弹窗的使用:</h4>
 
 ``` java 
 if(buttonPopupWindow==null){
@@ -20,14 +20,14 @@ if(buttonPopupWindow.isShowing()){
 buttonPopupWindow.showPopupWindow(details_comment_rootView, Gravity.BOTTOM,0,0);
 ```
 
-<h4>RecyclerViewDivider的使用:</h4>
+<h4>RecyclerViewDivider万能分割线的使用:</h4>
 
 ``` java
 //上下文,分割线的方向,分割线的宽度,分割线的颜色
 recycler.addItemDecoration(new RecyclerViewDivider(mContext,LinearLayoutManager.HORIZONTAL,1,R.color.gary));
 ```
 
-<h4>CuttingImageView的使用:</h4>
+<h4>CuttingImageView自定义圆角的使用:</h4>
 
 ``` java
 <m.b.cview.CuttingImageView
